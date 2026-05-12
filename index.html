@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itunu Olayiwola — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --white: #f8f6f2;
+  --neon: #c8ff00;
+  --coral: #ff4d2e;
+  --violet: #7b5ea7;
+  --gray: #888;
+  --border: rgba(248,246,242,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--neon);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid var(--neon);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease-out;
+  mix-blend-mode: difference;
+  opacity: 0.6;
+}
+body:hover .cursor { opacity: 1; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  background: rgba(10,10,10,0.7);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--neon); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--neon); }
+.nav-badge {
+  background: var(--neon);
+  color: var(--black);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.75rem;
+  text-transform: uppercase;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-text {
+  position: absolute;
+  bottom: -0.1em;
+  left: -0.05em;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(10rem, 22vw, 22rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(248,246,242,0.06);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+  letter-spacing: -0.04em;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 10rem 3rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left {}
+.hero-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 2rem;
+}
+.hero-role::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--neon);
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+}
+.hero-name .accent { color: var(--neon); }
+
+.hero-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 4rem);
+  color: var(--gray);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.hero-bio {
+  text-align: right;
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--gray);
+  max-width: 320px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+}
+.hero-stat {
+  text-align: right;
+}
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 2.5rem;
+  color: var(--neon);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.25rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  background: var(--neon);
+  color: var(--black);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  transition: gap 0.3s, background 0.2s;
+}
+.hero-cta:hover { gap: 1.5rem; background: #d4ff33; }
+.hero-cta::after { content: '↗'; font-size: 1rem; }
+
+.hero-ticker {
+  background: var(--neon);
+  color: var(--black);
+  overflow: hidden;
+  padding: 0.75rem 0;
+  position: relative;
+  z-index: 1;
+}
+.ticker-inner {
+  display: flex;
+  gap: 4rem;
+  white-space: nowrap;
+  animation: ticker 20s linear infinite;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-sep { color: var(--black); opacity: 0.4; }
+
+/* SECTIONS */
+.section {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 3rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-label span { color: var(--gray); margin-left: 0.5rem; }
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  margin-bottom: 4rem;
+}
+
+/* SKILLS */
+.skills-marquee-row {
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.skills-marquee-inner {
+  display: flex;
+  gap: 1rem;
+  animation: marqueeSkills 14s linear infinite;
+  flex-shrink: 0;
+}
+.skills-marquee-row:nth-child(2) .skills-marquee-inner {
+  animation-direction: reverse;
+  animation-duration: 18s;
+}
+@keyframes marqueeSkills {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.skill-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.skill-pill:hover { background: var(--neon); color: var(--black); border-color: var(--neon); }
+.skill-pill.filled { background: var(--neon); color: var(--black); border-color: var(--neon); }
+.skill-pill.outline { border-color: var(--coral); color: var(--coral); }
+.skill-pill.outline:hover { background: var(--coral); color: var(--white); }
+
+/* EXPERIENCE */
+.exp-grid {
+  display: grid;
+  gap: 0;
+}
+.exp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+  transition: background 0.2s;
+  position: relative;
+}
+.exp-row::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; top: 0;
+  background: var(--neon);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+.exp-row:hover { color: var(--black); }
+.exp-row:hover::after { opacity: 1; }
+.exp-row:hover .exp-period,
+.exp-row:hover .exp-company,
+.exp-row:hover .exp-desc { color: rgba(10,10,10,0.6); }
+.exp-period {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  padding-top: 0.2rem;
+}
+.exp-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.exp-company {
+  font-size: 0.75rem;
+  color: var(--gray);
+  margin-bottom: 0.6rem;
+}
+.exp-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 500px;
+}
+.exp-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  color: rgba(248,246,242,0.06);
+  line-height: 1;
+}
+.exp-row:hover .exp-num { color: rgba(10,10,10,0.06); }
+
+/* PORTFOLIO */
+.portfolio-section {
+  background: var(--white);
+  color: var(--black);
+}
+.portfolio-section .section-label { color: var(--black); }
+.portfolio-section .section-label::after { background: rgba(10,10,10,0.15); }
+.portfolio-section .section-title { color: var(--black); }
+
+.portfolio-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 1rem;
+}
+
+.p-card {
+  background: var(--black);
+  color: var(--white);
+  padding: 2.5rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.p-card:hover { transform: scale(1.01); }
+.p-card-1 { grid-column: span 7; background: var(--black); }
+.p-card-2 { grid-column: span 5; background: var(--neon); color: var(--black); }
+.p-card-3 { grid-column: span 5; background: var(--coral); }
+.p-card-4 { grid-column: span 7; background: var(--violet); }
+.p-card-5 { grid-column: span 12; background: var(--black); border: 1px solid rgba(10,10,10,0.1); color: var(--white); }
+
+.p-card-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.p-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.p-card-desc {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  opacity: 0.65;
+  max-width: 400px;
+}
+.p-card-arrow {
+  position: absolute;
+  bottom: 2rem;
+  right: 2.5rem;
+  font-size: 1.5rem;
+  transition: transform 0.3s;
+}
+.p-card:hover .p-card-arrow { transform: translate(4px, -4px); }
+.p-card-5 { flex-direction: row; align-items: center; gap: 2rem; min-height: auto; padding: 1.75rem 2.5rem; }
+
+/* CONTACT */
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.contact-left {
+  padding-right: 4rem;
+  border-right: 1px solid var(--border);
+}
+.contact-right {
+  padding-left: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.contact-headline {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+}
+.contact-headline .neon { color: var(--neon); }
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--white);
+  transition: color 0.2s;
+  font-size: 0.82rem;
+}
+.contact-detail:hover { color: var(--neon); }
+.contact-detail-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-detail-text {}
+.contact-detail-type { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.1rem; }
+
+.btn-big {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.25rem;
+  transition: all 0.2s;
+  margin-bottom: 0.75rem;
+}
+.btn-big-primary { background: var(--neon); color: var(--black); }
+.btn-big-primary:hover { background: #d4ff33; }
+.btn-big-outline { border: 1px solid var(--border); color: var(--gray); }
+.btn-big-outline:hover { border-color: var(--white); color: var(--white); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.footer-logo span { color: var(--neon); }
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links, .nav-badge { display: none; }
+  .hero-content { grid-template-columns: 1fr; gap: 2rem; padding: 8rem 1.5rem 3rem; }
+  .hero-right { align-items: flex-start; }
+  .hero-bio { text-align: left; }
+  .section { padding: 4rem 1.5rem; }
+  .exp-row { grid-template-columns: 1fr; gap: 0.5rem; }
+  .exp-num { display: none; }
+  .portfolio-bento { grid-template-columns: 1fr; }
+  .p-card-1, .p-card-2, .p-card-3, .p-card-4, .p-card-5 { grid-column: span 1; }
+  .p-card-5 { flex-direction: column; }
+  .contact-split { grid-template-columns: 1fr; }
+  .contact-left { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 3rem; margin-bottom: 3rem; }
+  .contact-right { padding-left: 0; }
+  footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IO<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-badge">Available for work</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">DESIGN</div>
+  <div class="hero-content">
+    <div class="hero-left reveal">
+      <div class="hero-role">Graphic Designer — Lagos, Nigeria</div>
+      <h1 class="hero-name">ITUNU<br><span class="accent">OLAYI-<br>WOLA</span></h1>
+      <p class="hero-italic">Making visuals that captivate.</p>
+    </div>
+    <div class="hero-right reveal">
+      <p class="hero-bio">
+        I craft brand identities, campaigns, and digital experiences that go beyond aesthetic — they tell stories that stick. From large-format print to interactive UI, every pixel is intentional.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">9+</div>
+          <div class="hero-stat-label">Yrs Exp</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Companies</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">Creative</div>
+        </div>
+      </div>
+      <a href="#portfolio" class="hero-cta">View Work</a>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span>Graphic Design</span><span class="ticker-sep">✦</span>
+      <span>Branding</span><span class="ticker-sep">✦</span>
+      <span>UI / UX</span><span class="ticker-sep">✦</span>
+      <span>3D Animation</span><span class="ticker-sep">✦</span>
+      <span>Web Design</span><span class="ticker-sep">✦</span>
+      <span>Print Media</span><span class="ticker-sep">✦</span>
+      <span>Large Format</span><span class="ticker-sep">✦</span>
+      <span>Photoshop</span><span class="ticker-sep">✦</span>
+      <span>Corel Draw</span><span class="ticker-sep">✦</span>
+      <span>Adobe Suite</span><span class="ticker-sep">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span>Graphic Design</span><span class="ticker-sep">✦</span>
+      <span>Branding</span><span class="ticker-sep">✦</span>
+      <span>UI / UX</span><span class="ticker-sep">✦</span>
+      <span>3D Animation</span><span class="ticker-sep">✦</span>
+      <span>Web Design</span><span class="ticker-sep">✦</span>
+      <span>Print Media</span><span class="ticker-sep">✦</span>
+      <span>Large Format</span><span class="ticker-sep">✦</span>
+      <span>Photoshop</span><span class="ticker-sep">✦</span>
+      <span>Corel Draw</span><span class="ticker-sep">✦</span>
+      <span>Adobe Suite</span><span class="ticker-sep">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">Skills & Tools <span>/ 01</span></div>
+  <h2 class="section-title reveal">What I<br>Do Best.</h2>
+
+  <div class="skills-marquee-row">
+    <div class="skills-marquee-inner">
+      <div class="skill-pill filled">Adobe Photoshop</div>
+      <div class="skill-pill">Corel Draw</div>
+      <div class="skill-pill filled">Adobe Illustrator</div>
+      <div class="skill-pill">InDesign</div>
+      <div class="skill-pill filled">3D Animation</div>
+      <div class="skill-pill">After Effects</div>
+      <!-- dup -->
+      <div class="skill-pill filled">Adobe Photoshop</div>
+      <div class="skill-pill">Corel Draw</div>
+      <div class="skill-pill filled">Adobe Illustrator</div>
+      <div class="skill-pill">InDesign</div>
+      <div class="skill-pill filled">3D Animation</div>
+      <div class="skill-pill">After Effects</div>
+    </div>
+  </div>
+  <div class="skills-marquee-row">
+    <div class="skills-marquee-inner">
+      <div class="skill-pill outline">UI / UX Design</div>
+      <div class="skill-pill">Web Design</div>
+      <div class="skill-pill outline">Brand Identity</div>
+      <div class="skill-pill">Large Format Print</div>
+      <div class="skill-pill outline">Social Media Design</div>
+      <div class="skill-pill">Packaging</div>
+      <!-- dup -->
+      <div class="skill-pill outline">UI / UX Design</div>
+      <div class="skill-pill">Web Design</div>
+      <div class="skill-pill outline">Brand Identity</div>
+      <div class="skill-pill">Large Format Print</div>
+      <div class="skill-pill outline">Social Media Design</div>
+      <div class="skill-pill">Packaging</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="work">
+  <div class="section-label">Work History <span>/ 02</span></div>
+  <h2 class="section-title reveal">Where I've<br>Created.</h2>
+
+  <div class="exp-grid">
+    <div class="exp-row reveal">
+      <div class="exp-period">Apr 2023 — Present</div>
+      <div>
+        <div class="exp-title">Graphic Designer</div>
+        <div class="exp-company">DeliveryLinkNG · Lagos, Nigeria</div>
+        <p class="exp-desc">Visual assets and digital design solutions for a fast-growing logistics brand. Covers social media, marketing collateral, and full brand identity management.</p>
+      </div>
+      <div class="exp-num">01</div>
+    </div>
+    <div class="exp-row reveal">
+      <div class="exp-period">Apr 2022</div>
+      <div>
+        <div class="exp-title">Graphic Designer</div>
+        <div class="exp-company">Workfynder · Lagos, Nigeria</div>
+        <p class="exp-desc">Designed digital and print materials for a tech-driven recruitment platform, elevating user experience through thoughtful visual communication.</p>
+      </div>
+      <div class="exp-num">02</div>
+    </div>
+    <div class="exp-row reveal">
+      <div class="exp-period">Jul 2017</div>
+      <div>
+        <div class="exp-title">Graphic Designer</div>
+        <div class="exp-company">Appearyte Studios · Lagos, Nigeria</div>
+        <p class="exp-desc">Collaborated on brand-driven creative campaigns, producing high-quality visual content across multiple media channels and platforms.</p>
+      </div>
+      <div class="exp-num">03</div>
+    </div>
+    <div class="exp-row reveal">
+      <div class="exp-period">Feb 2015 — 2017</div>
+      <div>
+        <div class="exp-title">Graphic Designer</div>
+        <div class="exp-company">Large Format Design Co. · Lagos, Nigeria</div>
+        <p class="exp-desc">Concept to completion — digital and print design across campaigns, publications, and advertising. Specialised in large-format production and brand collateral.</p>
+      </div>
+      <div class="exp-num">04</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio-section" id="portfolio">
+  <div class="section-label">Portfolio <span>/ 03</span></div>
+  <h2 class="section-title reveal">Selected<br>Works.</h2>
+
+  <div class="portfolio-bento">
+    <a href="https://www.behance.net/Dsigner_ola/projects" target="_blank" class="p-card p-card-1 reveal">
+      <div class="p-card-label">Behance · Design Archive</div>
+      <div>
+        <div class="p-card-title">Full Project Gallery</div>
+        <p class="p-card-desc">Complete collection of branding, print, packaging, and digital design work curated on Behance.</p>
+      </div>
+      <div class="p-card-arrow">↗</div>
+    </a>
+    <a href="https://dsignerola.vercel.app" target="_blank" class="p-card p-card-2 reveal">
+      <div class="p-card-label">Live · Personal Website</div>
+      <div>
+        <div class="p-card-title">Portfolio Site</div>
+        <p class="p-card-desc">Interactive portfolio with the full breadth of creative capabilities and case studies.</p>
+      </div>
+      <div class="p-card-arrow">↗</div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1h4ZO5a0xllNKmlH9mOEfUigTIU1mrCs5?usp=sharing" target="_blank" class="p-card p-card-3 reveal">
+      <div class="p-card-label">Google Drive · Samples</div>
+      <div>
+        <div class="p-card-title">Design Samples</div>
+        <p class="p-card-desc">Downloadable files including logos, campaigns, and social media assets.</p>
+      </div>
+      <div class="p-card-arrow">↗</div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/154xu9eKziYjj909LYEEfvvzxRe7UYwAT?usp=drive_link" target="_blank" class="p-card p-card-4 reveal">
+      <div class="p-card-label">Google Drive · Extended</div>
+      <div>
+        <div class="p-card-title">Extended Portfolio</div>
+        <p class="p-card-desc">Additional project files, brand guidelines, UI mockups, and print-ready assets.</p>
+      </div>
+      <div class="p-card-arrow">↗</div>
+    </a>
+    <a href="mailto:olayiwolajuwon@gmail.com" class="p-card p-card-5 reveal">
+      <div class="p-card-label">Hire Me</div>
+      <div>
+        <div class="p-card-title">Start a Project →</div>
+        <p class="p-card-desc">Available for freelance, contract & full-time creative roles.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-label">Get in Touch <span>/ 04</span></div>
+  <div class="contact-split">
+    <div class="contact-left reveal">
+      <h2 class="contact-headline">Let's build something <span class="neon">extraordinary.</span></h2>
+      <a href="tel:+2348133683260" class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-type">Phone</div>
+          +234 813 368 3260
+        </div>
+      </a>
+      <a href="mailto:olayiwolajuwon@gmail.com" class="contact-detail">
+        <div class="contact-detail-icon">✉</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-type">Email</div>
+          olayiwolajuwon@gmail.com
+        </div>
+      </a>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-type">Location</div>
+          Idado, Lekki, Lagos, Nigeria
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div>
+        <a href="mailto:olayiwolajuwon@gmail.com" class="btn-big btn-big-primary">Send an Email</a>
+        <a href="https://dsignerola.vercel.app" target="_blank" class="btn-big btn-big-outline">Visit Portfolio Site</a>
+        <a href="https://www.behance.net/Dsigner_ola/projects" target="_blank" class="btn-big btn-big-outline">Behance Gallery</a>
+        <a href="https://drive.google.com/drive/folders/1h4ZO5a0xllNKmlH9mOEfUigTIU1mrCs5?usp=sharing" target="_blank" class="btn-big btn-big-outline">Download Samples</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">IO<span>.</span></div>
+  <span>Graphic Designer · Lagos, Nigeria · 2024</span>
+  <span>© All rights reserved</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Scroll reveals
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((el, i) => {
+    if (el.isIntersecting) {
+      setTimeout(() => el.target.classList.add('show'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
